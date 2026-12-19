@@ -31,13 +31,21 @@ jobs:
 
       - name: Boot ISO di QEMU (UEFI) dan ambil screenshot
         run: |
-          OVMF=$(find /usr/share -iname 'OVMF_CODE*.fd' -o -iname 'OVMF.fd' 2>/dev/null | head -1)
-          echo "Firmware UEFI: $OVMF"
-          test -n "$OVMF"
+          CODE=$(find /usr/share/OVMF -name 'OVMF_CODE_4M.fd' -o -name 'OVMF_CODE.fd' 2>/dev/null | head -1)
+          VARS=$(find /usr/share/OVMF -name 'OVMF_VARS_4M.fd' -o -name 'OVMF_VARS.fd' 2>/dev/null | head -1)
+          if [ -z "$CODE" ]; then
+            CODE=$(find /usr/share/OVMF -name 'OVMF_CODE*.ms.fd' | head -1)
+            VARS=$(find /usr/share/OVMF -name 'OVMF_VARS*.ms.fd' | head -1)
+          fi
+          echo "Firmware UEFI code: $CODE"
+          echo "Firmware UEFI vars: $VARS"
+          test -n "$CODE" && test -n "$VARS"
+          cp "$VARS" /tmp/OVMF_VARS.fd
           qemu-system-x86_64 \
             -m 2048 -smp 2 \
             -machine q35 \
-            -bios "$OVMF" \
+            -drive if=pflash,format=raw,readonly=on,file="$CODE" \
+            -drive if=pflash,format=raw,file=/tmp/OVMF_VARS.fd \
             -cdrom live-image-amd64.hybrid.iso \
             -boot d \
             -vga std \
