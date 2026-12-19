@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Selamat Datang di Jeda OS
+Comment=Jeda OS - laptop lama, napas baru
+Exec=jeda-welcome
+Icon=computer
+Categories=System;
+Terminal=false
