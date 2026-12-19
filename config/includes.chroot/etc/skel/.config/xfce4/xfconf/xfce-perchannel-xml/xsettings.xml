@@ -5,8 +5,8 @@
     <property name="IconThemeName" type="string" value="Papirus-Dark"/>
   </property>
   <property name="Gtk" type="empty">
-    <property name="FontName" type="string" value="Noto Sans 10"/>
-    <property name="MonospaceFontName" type="string" value="Noto Sans Mono 10"/>
+    <property name="FontName" type="string" value="DejaVu Sans 10"/>
+    <property name="MonospaceFontName" type="string" value="DejaVu Sans Mono 10"/>
     <property name="DecorationLayout" type="string" value="close,minimize,maximize:menu"/>
   </property>
   <property name="Xft" type="empty">
