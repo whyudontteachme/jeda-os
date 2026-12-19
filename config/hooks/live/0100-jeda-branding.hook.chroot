@@ -18,3 +18,22 @@ echo "jeda" > /etc/hostname
 echo "id_ID.UTF-8 UTF-8" >> /etc/locale.gen
 locale-gen id_ID.UTF-8 || true
 ln -sf /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
+
+# User live "jeda" dengan password "jeda" (autologin gagal di tes boot pertama)
+if ! id jeda >/dev/null 2>&1; then
+    useradd -m -s /bin/bash -G sudo,audio,video,netdev,plugdev,cdrom jeda
+fi
+echo "jeda:jeda" | chpasswd
+usermod -aG sudo,audio,video,netdev,plugdev,cdrom jeda || true
+groupadd -f nopasswdlogin
+usermod -aG nopasswdlogin jeda || true
+
+# Autologin LightDM ke XFCE
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/50-jeda-autologin.conf <<'CONF'
+[Seat:*]
+autologin-user=jeda
+autologin-user-timeout=0
+user-session=xfce
+CONF
+systemctl enable lightdm || true
