@@ -1,0 +1,17 @@
+[PlankTheme]
+TopRoundness=12
+BottomRoundness=12
+LineWidth=1
+OuterStrokeColor=58;;69;;80;;180
+FillStartColor=58;;69;;80;;200
+FillEndColor=58;;69;;80;;200
+InnerStrokeColor=255;;255;;255;;40
+[PlankDockTheme]
+HorizPadding=8
+TopPadding=6
+BottomPadding=6
+ItemPadding=6
+IndicatorSize=4
+IconShadowSize=24
+CascadeHide=false
+BadgeColor=198;;95;;61;;255
