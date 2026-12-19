@@ -1,0 +1,8 @@
+[package]
+name = "jeda-welcome"
+version = "0.1.0"
+edition = "2021"
+description = "Welcome app Jeda OS (komponen Rust pertama)"
+license = "MIT"
+
+[dependencies]
