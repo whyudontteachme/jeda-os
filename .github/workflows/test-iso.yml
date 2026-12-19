@@ -1,0 +1,74 @@
+name: Tes Boot ISO
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID Build ISO yang artifact-nya dites"
+        required: true
+        default: "50514012759"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  boot-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Unduh artifact ISO
+        uses: actions/download-artifact@v4
+        with:
+          name: jeda-os-iso
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install QEMU dan alat screenshot
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 imagemagick tesseract-ocr socat ovmf
+          ls -lh live-image-amd64.hybrid.iso
+
+      - name: Boot ISO di QEMU (UEFI) dan ambil screenshot
+        run: |
+          qemu-system-x86_64 \
+            -m 2048 -smp 2 \
+            -machine q35 \
+            -bios /usr/share/OVMF/OVMF_CODE_4M.fd \
+            -cdrom live-image-amd64.hybrid.iso \
+            -boot d \
+            -vga std \
+            -display none \
+            -monitor unix:/tmp/qemu-monitor,server,nowait \
+            -serial file:/tmp/serial.log &
+          QEMU_PID=$!
+          echo "QEMU pid $QEMU_PID, menunggu boot..."
+          sleep 30
+          echo "screendump /tmp/screen-30s.ppm" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
+          sleep 90
+          echo "screendump /tmp/screen-120s.ppm" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
+          sleep 90
+          echo "screendump /tmp/screen-210s.ppm" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
+          echo "quit" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
+          sleep 3
+          kill $QEMU_PID 2>/dev/null || true
+          ls -lh /tmp/screen-*.ppm || true
+
+      - name: Konversi screenshot dan OCR
+        run: |
+          mkdir -p hasil-tes
+          for f in /tmp/screen-*.ppm; do
+            name=$(basename "$f" .ppm)
+            convert "$f" "hasil-tes/$name.png" || true
+            echo "===== OCR $name ====="
+            tesseract "hasil-tes/$name.png" stdout 2>/dev/null | head -50 || true
+          done
+          cp /tmp/serial.log hasil-tes/serial.log 2>/dev/null || true
+          ls -lh hasil-tes/
+
+      - name: Upload screenshot hasil tes
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-tes-boot
+          path: hasil-tes/
+          retention-days: 7
