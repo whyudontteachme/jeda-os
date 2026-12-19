@@ -54,3 +54,7 @@ cat > /etc/lightdm/lightdm-gtk-greeter.conf <<'CONF'
 background=/usr/share/backgrounds/jeda/wallpaper-gelap.png
 theme-name=Adwaita-dark
 CONF
+
+# Tema desktop ala Deepin ringan (Arc-Dark + Papirus + Plank dock)
+cp -rf /etc/skel/.config/. /home/jeda/.config/ 2>/dev/null || true
+chown -R jeda:jeda /home/jeda/.config || true
