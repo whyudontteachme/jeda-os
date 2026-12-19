@@ -13,6 +13,8 @@ cp -f branding/wallpaper-gelap.webp config/includes.chroot/usr/share/backgrounds
 cp -f branding/wallpaper-terang.webp config/includes.chroot/usr/share/backgrounds/jeda/ 2>/dev/null || true
 cp -f branding/logo.webp config/includes.chroot/usr/share/backgrounds/jeda/ 2>/dev/null || true
 
-sudo lb clean
-sudo lb build
+SUDO=""
+[ "$(id -u)" -ne 0 ] && SUDO=sudo
+$SUDO lb clean
+$SUDO lb build
 echo "Selesai: live-image-amd64.hybrid.iso"
