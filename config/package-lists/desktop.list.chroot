@@ -13,3 +13,8 @@ network-manager-gnome
 pulseaudio
 pavucontrol
 libgtk-4-1
+xserver-xorg
+xserver-xorg-input-all
+xserver-xorg-video-all
+dbus-x11
+policykit-1
