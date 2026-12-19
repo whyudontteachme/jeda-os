@@ -62,3 +62,24 @@ Hati-hati: `dd` menghapus isi device tujuan. Salah device = data hilang.
   installer live, firmware non-free, tanpa recommends biar ramping.
 - Daftar paket: `config/package-lists/` (base, desktop XFCE, aplikasi).
 - Branding saat build: `config/hooks/live/0100-jeda-branding.hook.chroot`.
+
+## Build dari Windows pakai VM
+
+1. Install VirtualBox dari virtualbox.org (gratis).
+2. Unduh ISO Debian netinst amd64 dari debian.org.
+3. Buat VM baru: tipe Linux/Debian 64-bit, RAM 4-8 GB, CPU 2-4 core,
+   disk virtual 40 GB (dynamically allocated), aktifkan EFI.
+4. Pasang ISO Debian sebagai optical drive, nyalakan VM, install Debian:
+   bahasa Indonesia, partisi guided pakai seluruh disk virtual,
+   desktop XFCE saja (atau tanpa desktop kalau mau ramping),
+   centang SSH server dan standard system utilities.
+5. Di dalam VM, ikuti langkah build di atas (install live-build,
+   clone repo, jalankan scripts/build-iso.sh).
+6. Ambil ISO hasil build keluar VM: pakai Shared Folders VirtualBox
+   (perlu Guest Additions) atau salin lewat jaringan:
+   `scp jeda@<ip-vm>:~/jeda-os/live-image-amd64.hybrid.iso .`
+   dari PowerShell Windows.
+7. Tes ISO hasil build sebagai VM baru di VirtualBox sebelum ditulis ke USB.
+
+Catatan: jangan build di WSL, live-build butuh akses root dan mount
+yang sering bermasalah di sana. VM Debian penuh jauh lebih mulus.
