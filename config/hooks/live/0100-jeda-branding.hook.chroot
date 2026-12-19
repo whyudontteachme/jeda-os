@@ -37,3 +37,8 @@ autologin-user-timeout=0
 user-session=xfce
 CONF
 systemctl enable lightdm || true
+
+# Pastikan boot masuk target grafis dengan LightDM
+echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
+systemctl set-default graphical.target || true
+systemctl enable lightdm || true
