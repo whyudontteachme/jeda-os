@@ -5,7 +5,8 @@ sudo
 locales
 console-setup
 firmware-linux-free
-intel-microcode
-amd64-microcode
 firmware-iwlwifi
 firmware-realtek
+grub-common
+grub-pc-bin
+grub-efi-amd64-bin
