@@ -74,6 +74,29 @@ jobs:
           ls -lh /tmp/screen-*.ppm
           test -s /tmp/screen-210s.ppm
 
+      - name: Boot ISO di QEMU (BIOS lama) dan ambil screenshot
+        run: |
+          qemu-system-x86_64 \
+            -m 2048 -smp 2 \
+            -machine q35 \
+            -cdrom live-image-amd64.hybrid.iso \
+            -boot d \
+            -vga std \
+            -display none \
+            -monitor unix:/tmp/qemu-monitor-bios,server,nowait \
+            -serial file:/tmp/serial-bios.log &
+          QEMU_PID=$!
+          sleep 15
+          echo "sendkey ret" | socat - UNIX-CONNECT:/tmp/qemu-monitor-bios || true
+          sleep 15
+          echo "screendump /tmp/screen-bios-30s.ppm" | socat - UNIX-CONNECT:/tmp/qemu-monitor-bios || true
+          sleep 120
+          echo "screendump /tmp/screen-bios-150s.ppm" | socat - UNIX-CONNECT:/tmp/qemu-monitor-bios || true
+          echo "quit" | socat - UNIX-CONNECT:/tmp/qemu-monitor-bios || true
+          sleep 3
+          kill $QEMU_PID 2>/dev/null || true
+          ls -lh /tmp/screen-bios-*.ppm
+
       - name: Konversi screenshot dan OCR
         run: |
           mkdir -p hasil-tes
