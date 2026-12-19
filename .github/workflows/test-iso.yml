@@ -31,10 +31,13 @@ jobs:
 
       - name: Boot ISO di QEMU (UEFI) dan ambil screenshot
         run: |
+          OVMF=$(find /usr/share -iname 'OVMF_CODE*.fd' -o -iname 'OVMF.fd' 2>/dev/null | head -1)
+          echo "Firmware UEFI: $OVMF"
+          test -n "$OVMF"
           qemu-system-x86_64 \
             -m 2048 -smp 2 \
             -machine q35 \
-            -bios /usr/share/OVMF/OVMF_CODE_4M.fd \
+            -bios "$OVMF" \
             -cdrom live-image-amd64.hybrid.iso \
             -boot d \
             -vga std \
@@ -43,7 +46,12 @@ jobs:
             -serial file:/tmp/serial.log &
           QEMU_PID=$!
           echo "QEMU pid $QEMU_PID, menunggu boot..."
-          sleep 30
+          sleep 10
+          if ! kill -0 $QEMU_PID 2>/dev/null; then
+            echo "QEMU mati sebelum boot selesai"
+            exit 1
+          fi
+          sleep 20
           echo "screendump /tmp/screen-30s.ppm" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
           sleep 90
           echo "screendump /tmp/screen-120s.ppm" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
@@ -52,7 +60,8 @@ jobs:
           echo "quit" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
           sleep 3
           kill $QEMU_PID 2>/dev/null || true
-          ls -lh /tmp/screen-*.ppm || true
+          ls -lh /tmp/screen-*.ppm
+          test -s /tmp/screen-210s.ppm
 
       - name: Konversi screenshot dan OCR
         run: |
