@@ -1,8 +1,9 @@
 [package]
 name = "jeda-welcome"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "Welcome app Jeda OS (komponen Rust pertama)"
+description = "Welcome app Jeda OS (GUI GTK4, komponen Rust pertama)"
 license = "MIT"
 
 [dependencies]
+gtk4 = { version = "0.9", features = ["v4_12"] }
