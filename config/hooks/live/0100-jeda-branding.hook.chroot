@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+# Identitas OS
+cat > /etc/os-release <<'EOF'
+PRETTY_NAME="Jeda OS 0.1"
+NAME="Jeda OS"
+VERSION_ID="0.1"
+VERSION="0.1 (Jeda)"
+ID=jeda
+ID_LIKE=debian
+HOME_URL="https://example.org/jeda-os"
+EOF
+
+echo "jeda" > /etc/hostname
+
+# Locale & zona waktu default Indonesia
+echo "id_ID.UTF-8 UTF-8" >> /etc/locale.gen
+locale-gen id_ID.UTF-8 || true
+ln -sf /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
