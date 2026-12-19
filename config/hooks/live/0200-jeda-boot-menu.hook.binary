@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+# Branding menu boot: judul Jeda OS + timeout 5 detik
+for f in boot/grub/grub.cfg boot/grub/config.cfg isolinux/txt.cfg isolinux/menu.cfg; do
+    if [ -f "$f" ]; then
+        sed -i 's/Debian GNU\/Linux/Jeda OS/g; s/Debian/Jeda OS/g' "$f" || true
+    fi
+done
+if [ -f boot/grub/grub.cfg ]; then
+    sed -i 's/^set timeout=.*/set timeout=5/' boot/grub/grub.cfg || true
+    grep -q '^set timeout=' boot/grub/grub.cfg || echo 'set timeout=5' >> boot/grub/grub.cfg
+fi

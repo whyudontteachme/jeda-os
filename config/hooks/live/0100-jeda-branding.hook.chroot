@@ -42,3 +42,15 @@ systemctl enable lightdm || true
 echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
 systemctl set-default graphical.target || true
 systemctl enable lightdm || true
+
+# Wallpaper Jeda OS sebagai default desktop user jeda
+mkdir -p /home/jeda/.config/xfce4/xfconf/xfce-perchannel-xml
+cp -f /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml \
+    /home/jeda/.config/xfce4/xfconf/xfce-perchannel-xml/ 2>/dev/null || true
+chown -R jeda:jeda /home/jeda/.config || true
+mkdir -p /etc/lightdm
+cat > /etc/lightdm/lightdm-gtk-greeter.conf <<'CONF'
+[greeter]
+background=/usr/share/backgrounds/jeda/wallpaper-gelap.png
+theme-name=Adwaita-dark
+CONF
