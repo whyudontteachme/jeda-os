@@ -15,7 +15,11 @@ pavucontrol
 libgtk-4-1
 xserver-xorg
 xserver-xorg-input-all
-xserver-xorg-video-all
+xserver-xorg-video-intel
+xserver-xorg-video-amdgpu
+xserver-xorg-video-nouveau
+xserver-xorg-video-fbdev
+xserver-xorg-video-vesa
 dbus-x11
 polkitd
 pkexec

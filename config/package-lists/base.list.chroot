@@ -4,6 +4,8 @@ network-manager
 sudo
 locales
 console-setup
-firmware-linux
+firmware-linux-free
+intel-microcode
+amd64-microcode
 firmware-iwlwifi
 firmware-realtek

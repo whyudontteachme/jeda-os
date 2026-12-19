@@ -1,7 +1,4 @@
-# Aplikasi esensial, tetap ramping
+# Aplikasi esensial, tetap ramping (LibreOffice: install sendiri via apt)
 firefox-esr
-libreoffice-writer
-libreoffice-calc
-libreoffice-impress
 evince
 gnome-calculator
