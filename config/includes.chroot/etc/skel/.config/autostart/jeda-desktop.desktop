@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Jeda Desktop Setup
+Exec=sh -c 'sleep 2; for p in $(xfconf-query -c xfce4-desktop -l | grep last-image); do xfconf-query -c xfce4-desktop -p "$p" -s /usr/share/backgrounds/jeda/wallpaper-gelap.png; done; xfdesktop --reload; gsettings set net.launchpad.plank.docks.dock1 theme Jeda; gsettings set net.launchpad.plank.docks.dock1 position bottom; gsettings set net.launchpad.plank.docks.dock1 alignment center; gsettings set net.launchpad.plank.docks.dock1 icon-size 48; gsettings set net.launchpad.plank.docks.dock1 hide-mode intellihide; plank &'
+X-GNOME-Autostart-enabled=true
