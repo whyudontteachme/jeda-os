@@ -58,3 +58,4 @@ CONF
 # Tema desktop ala Deepin ringan (Arc-Dark + Papirus + Plank dock)
 cp -rf /etc/skel/.config/. /home/jeda/.config/ 2>/dev/null || true
 chown -R jeda:jeda /home/jeda/.config || true
+rm -f /home/jeda/.config/plank/dock1/launchers/libreoffice-writer.dockitem /etc/skel/.config/plank/dock1/launchers/libreoffice-writer.dockitem
