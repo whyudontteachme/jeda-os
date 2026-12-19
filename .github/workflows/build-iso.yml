@@ -1,0 +1,37 @@
+name: Build ISO
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bebaskan ruang disk runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Install live-build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build
+
+      - name: Build ISO Jeda OS
+        run: |
+          chmod +x scripts/build-iso.sh auto/config auto/build auto/clean \
+            config/hooks/live/0100-jeda-branding.hook.chroot
+          ./scripts/build-iso.sh
+
+      - name: Cek hasil ISO
+        run: ls -lh live-image-amd64.hybrid.iso
+
+      - name: Upload ISO sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jeda-os-iso
+          path: live-image-amd64.hybrid.iso
+          retention-days: 7
