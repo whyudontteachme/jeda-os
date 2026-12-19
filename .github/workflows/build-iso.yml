@@ -20,7 +20,7 @@ jobs:
       - name: Build ISO Jeda OS
         run: |
           chmod +x scripts/build-iso.sh auto/config auto/build auto/clean \
-            config/hooks/live/0100-jeda-branding.hook.chroot
+            config/hooks/live/*
           ./scripts/build-iso.sh
 
       - name: Cek hasil ISO
