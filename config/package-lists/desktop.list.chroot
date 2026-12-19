@@ -19,3 +19,8 @@ xserver-xorg-video-all
 dbus-x11
 polkitd
 pkexec
+arc-theme
+papirus-icon-theme
+plank
+fonts-noto-core
+xfce4-whiskermenu-plugin
