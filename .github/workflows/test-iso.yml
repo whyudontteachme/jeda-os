@@ -59,7 +59,10 @@ jobs:
             echo "QEMU mati sebelum boot selesai"
             exit 1
           fi
-          sleep 20
+          sleep 5
+          echo "sendkey ret" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
+          echo "Enter dikirim ke menu boot"
+          sleep 15
           echo "screendump /tmp/screen-30s.ppm" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
           sleep 90
           echo "screendump /tmp/screen-120s.ppm" | socat - UNIX-CONNECT:/tmp/qemu-monitor || true
