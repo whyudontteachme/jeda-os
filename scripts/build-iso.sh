@@ -11,6 +11,8 @@ fi
 mkdir -p config/includes.chroot/usr/share/backgrounds/jeda
 cp -f branding/wallpaper-gelap.webp config/includes.chroot/usr/share/backgrounds/jeda/ 2>/dev/null || true
 cp -f branding/wallpaper-terang.webp config/includes.chroot/usr/share/backgrounds/jeda/ 2>/dev/null || true
+cp -f branding/wallpaper-gelap.png config/includes.chroot/usr/share/backgrounds/jeda/ 2>/dev/null || true
+cp -f branding/wallpaper-terang.png config/includes.chroot/usr/share/backgrounds/jeda/ 2>/dev/null || true
 cp -f branding/logo.webp config/includes.chroot/usr/share/backgrounds/jeda/ 2>/dev/null || true
 
 SUDO=""
