@@ -13,12 +13,15 @@ jobs:
       - name: Install live-build
         run: |
           apt-get update
-          apt-get install -y live-build ca-certificates git cargo rustc libgtk-4-dev pkg-config
+          apt-get install -y live-build ca-certificates git curl libgtk-4-dev pkg-config build-essential
 
       - uses: actions/checkout@v4
 
       - name: Compile jeda-welcome (Rust)
         run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          . "$HOME/.cargo/env"
+          rustc --version
           cargo build --release --manifest-path crates/jeda-welcome/Cargo.toml
           mkdir -p config/includes.chroot/usr/bin
           cp crates/jeda-welcome/target/release/jeda-welcome config/includes.chroot/usr/bin/
