@@ -1,0 +1,9 @@
+# Basis sistem
+systemd
+network-manager
+sudo
+locales
+console-setup
+firmware-linux
+firmware-iwlwifi
+firmware-realtek

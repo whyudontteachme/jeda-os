@@ -1,0 +1,14 @@
+# Desktop XFCE ringan
+xfce4
+xfce4-terminal
+xfce4-power-manager
+xfce4-notifyd
+lightdm
+lightdm-gtk-greeter
+thunar
+mousepad
+ristretto
+xarchiver
+network-manager-gnome
+pulseaudio
+pavucontrol
