@@ -1,0 +1,11 @@
+name: Rust
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo check jeda-welcome
+        working-directory: crates/jeda-welcome
+        run: cargo check
