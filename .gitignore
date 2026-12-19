@@ -1,0 +1,10 @@
+# live-build artifacts
+/cache/
+/chroot/
+/binary/
+*.iso
+*.img
+.build/
+# Rust
+/target/
+**/target/
