@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Setup Awal Jeda OS
+Name[en]=Jeda OS Initial Setup
+Comment=Wizard setup awal / Initial setup wizard
+Exec=jeda-setup
+Icon=preferences-system
+Categories=Settings;
+Terminal=false
