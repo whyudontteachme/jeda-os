@@ -75,8 +75,19 @@ fn build_ui(app: &Application) {
         let _ = fs::write(dir.join("setup.conf"), isi);
         let _ = fs::write(dir.join("setup-selesai"), "1\n");
         // Terapkan tema XFCE bila memungkinkan
-        let _ = std::process::Command::new("xfconf-query")
-            .args(["-c","xsettings","-p","/Net/ThemeName","-s",tema]).spawn();
+        let _ = std::process::Command::new("jeda-tema")
+            .arg(if tema == "Arc" { "terang" } else { "gelap" }).spawn();
+        // Bahasa: tulis ke profil user
+        let home = std::env::var("HOME").unwrap_or_else(|_| "/home/jeda".into());
+        let profile = PathBuf::from(&home).join(".profile");
+        let mut isi_profile = fs::read_to_string(&profile).unwrap_or_default();
+        isi_profile.push_str(&format!("\nexport LANG={}\nexport LANGUAGE={}\n", bahasa, bahasa));
+        let _ = fs::write(&profile, isi_profile);
+        // Zona waktu + nama lengkap (best effort)
+        let _ = std::process::Command::new("pkexec").args(["timedatectl","set-timezone",zona]).spawn();
+        if !name.text().is_empty() {
+            let _ = std::process::Command::new("chfn").args(["-f", name.text().as_str()]).spawn();
+        }
         status.set_label("Tersimpan. Selamat memakai Jeda OS! / Saved. Enjoy Jeda OS!");
         let w = win.clone();
         gtk4::glib::timeout_add_seconds_local(2, move || { w.close(); gtk4::glib::ControlFlow::Break });
