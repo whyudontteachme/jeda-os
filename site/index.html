@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeda OS — laptop lama, napas baru</title>
+<meta name="description" content="Jeda OS adalah sistem operasi Linux open source ringan berbasis Debian dengan desktop ala Deepin, komponen Rust, dan dukungan BIOS + UEFI untuk laptop lama.">
+<style>
+:root{--sage:#5A9C73;--teal:#3FA9A3;--sand:#F3E8D9;--slate:#3A4550;--rust:#C65F3D}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#232b33;color:var(--sand)}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 20px;background:linear-gradient(rgba(35,43,51,.55),rgba(35,43,51,.85)),url(assets/wallpaper-gelap.webp) center/cover}
+.hero img.logo{width:110px;border-radius:24px}
+h1{font-size:clamp(44px,8vw,84px);margin:18px 0 6px}
+.tagline{font-size:clamp(18px,3vw,26px);color:#cfe3d8;margin:0 0 28px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;background:linear-gradient(90deg,var(--sage),var(--teal));color:#fff;text-decoration:none;font-weight:700;margin:6px}
+.btn.ghost{background:transparent;border:1px solid var(--teal);color:var(--sand)}
+section{max-width:1000px;margin:0 auto;padding:64px 20px}
+h2{font-size:32px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--slate);border-radius:18px;padding:22px}
+.card h3{color:var(--teal);margin-top:0}
+.shot{width:100%;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+code{background:#171d23;padding:2px 7px;border-radius:6px}
+footer{text-align:center;padding:36px;color:#9fb3a8}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="assets/logo.webp" alt="Logo Jeda OS">
+  <h1>Jeda OS</h1>
+  <p class="tagline">laptop lama, napas baru</p>
+  <div>
+    <a class="btn" href="https://github.com/whyudontteachme/jeda-os/releases/latest">Unduh Jeda OS v1.0.1</a>
+    <a class="btn ghost" href="https://github.com/whyudontteachme/jeda-os">Lihat Kode Sumber</a>
+  </div>
+  <p>ISO sekitar 1,3 GB · BIOS + UEFI · RAM 2 GB</p>
+</header>
+<section>
+  <h2>Desktop ala Deepin, seringan XFCE</h2>
+  <img class="shot" src="assets/desktop.png" alt="Tampilan desktop Jeda OS">
+</section>
+<section>
+  <h2>Kenapa Jeda OS?</h2>
+  <div class="grid">
+    <div class="card"><h3>Ringan buat laptop lama</h3><p>Berbasis Debian trixie dengan XFCE yang dipoles: tema Arc-Dark, ikon modern, dock melayang di bawah, dan panel atas ramping.</p></div>
+    <div class="card"><h3>BIOS + UEFI</h3><p>Satu ISO hybrid yang bisa boot di laptop lama ber-BIOS maupun perangkat UEFI modern.</p></div>
+    <div class="card"><h3>Rust-first</h3><p>Komponen sistem ditulis ulang bertahap dengan Rust. Yang pertama: jeda-welcome, layar sambutan GTK4 yang muncul saat login.</p></div>
+    <div class="card"><h3>Open source</h3><p>Seluruh config ISO, workflow build, dan kode Rust-nya terbuka. Build ISO-nya jalan otomatis di GitHub Actions dan dites boot di QEMU.</p></div>
+  </div>
+</section>
+<section>
+  <h2>Coba sendiri</h2>
+  <p>Unduh ISO dari halaman rilis, tulis ke USB atau boot di VirtualBox (RAM 2 GB, EFI aktif atau nonaktif dua-duanya jalan). Login live otomatis sebagai user <code>jeda</code> dengan password <code>jeda</code>.</p>
+  <p>Catatan jujur v1.0.1: ISO ini live-only (installer permanen menyusul) dan LibreOffice tidak dibundel — install sendiri dengan <code>sudo apt install libreoffice</code>.</p>
+</section>
+<footer>Jeda OS — proyek open source Indonesia. Logo Jeda Pause, palet sage &amp; teal.</footer>
+</body>
+</html>
