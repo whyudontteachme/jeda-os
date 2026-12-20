@@ -7,3 +7,10 @@ xfce4-clipman-plugin
 calamares
 calamares-settings-debian
 os-prober
+dosfstools
+mtools
+e2fsprogs
+parted
+grub-efi-amd64
+grub-pc
+shim-signed
