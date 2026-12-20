@@ -3,10 +3,10 @@ set -e
 
 # Identitas OS
 cat > /etc/os-release <<'EOF'
-PRETTY_NAME="Jeda OS 1.2"
+PRETTY_NAME="Jeda OS 1.2.1"
 NAME="Jeda OS"
-VERSION_ID="1.2"
-VERSION="1.2 (Jeda)"
+VERSION_ID="1.2.1"
+VERSION="1.2.1 (Jeda)"
 ID=jeda
 ID_LIKE=debian
 HOME_URL="https://whyudontteachme.github.io/jeda-os/"
