@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
 Name=Jeda Welcome
-Exec=jeda-welcome
+Exec=sh -c 'test -f ~/.config/jeda/setup-selesai && jeda-welcome'
 X-GNOME-Autostart-enabled=true
