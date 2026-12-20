@@ -10,3 +10,5 @@ firmware-realtek
 grub-common
 grub-pc-bin
 grub-efi-amd64-bin
+zram-tools
+earlyoom
