@@ -57,7 +57,7 @@ fn build_ui(app: &Application) {
     update_btn.connect_clicked(|_| {
         spawn(
             "xfce4-terminal",
-            &["--command=sudo apt update && sudo apt upgrade"],
+            &["--hold", "--command=bash -c 'sudo apt update && sudo apt upgrade; echo; echo Selesai. Tutup jendela ini bila sudah.'"],
         );
     });
 
@@ -66,6 +66,14 @@ fn build_ui(app: &Application) {
 
     let tips_btn = Button::with_label("Tips hemat RAM");
     tips_btn.connect_clicked(show_tips);
+
+    let tema_btn = Button::with_label("Tema terang/gelap");
+    tema_btn.connect_clicked(|_| {
+        let terang = std::fs::read_to_string(
+            PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(".config/jeda/tema"),
+        ).map(|t| t.trim() == "terang").unwrap_or(false);
+        spawn("jeda-tema", &[if terang { "gelap" } else { "terang" }]);
+    });
 
     let autostart = CheckButton::with_label("Tampilkan saat login");
     autostart.set_active(autostart_enabled());
@@ -76,6 +84,7 @@ fn build_ui(app: &Application) {
     buttons.append(&update_btn);
     buttons.append(&settings_btn);
     buttons.append(&tips_btn);
+    buttons.append(&tema_btn);
 
     let content = GtkBox::new(Orientation::Vertical, 12);
     content.set_margin_top(28);
