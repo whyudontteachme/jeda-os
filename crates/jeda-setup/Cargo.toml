@@ -1,0 +1,9 @@
+[package]
+name = "jeda-setup"
+version = "0.1.0"
+edition = "2021"
+description = "Wizard setup awal Jeda OS (GTK4, Rust)"
+license = "MIT"
+
+[dependencies]
+gtk4 = { version = "0.9", features = ["v4_12"] }
