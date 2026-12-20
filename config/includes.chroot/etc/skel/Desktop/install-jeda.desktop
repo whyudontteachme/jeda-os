@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Jeda OS
+Name[en]=Install Jeda OS
+Comment=Pasang Jeda OS ke disk / Install Jeda OS to disk
+Exec=sudo calamares
+Icon=system-software-install
+Terminal=false
+Categories=System;
