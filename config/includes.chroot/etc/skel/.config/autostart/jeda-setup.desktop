@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Setup Awal Jeda OS
+Exec=sh -c 'test -f ~/.config/jeda/setup-selesai || jeda-setup'
+X-GNOME-Autostart-enabled=true
