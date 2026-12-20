@@ -1,0 +1,25 @@
+---
+componentName: jeda
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,600px
+strings:
+  productName: Jeda OS
+  shortProductName: Jeda OS
+  version: 1.2
+  shortVersion: 1.2
+  versionedName: Jeda OS 1.2
+  shortVersionedName: Jeda OS 1.2
+  bootloaderEntryName: Jeda OS
+  productUrl: https://whyudontteachme.github.io/jeda-os/
+  supportUrl: https://github.com/whyudontteachme/jeda-os/issues
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  productWelcome: "welcome.png"
+style:
+  sidebarBackground: "#3a4550"
+  sidebarText: "#f3e8d9"
+  sidebarTextSelect: "#3fa9a3"
+slideshow: "show.qml"
