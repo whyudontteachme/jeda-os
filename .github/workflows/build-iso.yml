@@ -13,7 +13,7 @@ jobs:
       - name: Install live-build
         run: |
           apt-get update
-          apt-get install -y live-build ca-certificates git curl libgtk-4-dev pkg-config build-essential
+          apt-get install -y live-build ca-certificates git curl grub-common fonts-dejavu-core libgtk-4-dev pkg-config build-essential
 
       - uses: actions/checkout@v4
 
@@ -26,6 +26,12 @@ jobs:
           mkdir -p config/includes.chroot/usr/bin
           cp crates/jeda-welcome/target/release/jeda-welcome config/includes.chroot/usr/bin/
           ls -lh config/includes.chroot/usr/bin/jeda-welcome
+
+      - name: Siapkan font GRUB BIOS
+        run: |
+          mkdir -p config/includes.binary/boot/grub/fonts
+          grub-mkfont -o config/includes.binary/boot/grub/fonts/unicode.pf2 /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+          ls -lh config/includes.binary/boot/grub/fonts/
 
       - name: Build ISO Jeda OS
         run: |
