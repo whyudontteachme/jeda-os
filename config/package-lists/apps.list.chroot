@@ -12,5 +12,4 @@ mtools
 e2fsprogs
 parted
 grub-efi-amd64
-grub-pc
 shim-signed
