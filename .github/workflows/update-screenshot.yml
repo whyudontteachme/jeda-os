@@ -1,0 +1,46 @@
+name: Update Screenshot Situs
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID Tes Boot ISO"
+        required: true
+        default: "50567341974"
+
+permissions:
+  contents: write
+  actions: read
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: hasil-tes-boot
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/tes
+      - name: Pasang screenshot asli ke situs
+        run: |
+          ls -lh /tmp/tes
+          SRC=$(ls -S /tmp/tes/screen-*.png | head -1)
+          echo "Memakai $SRC"
+          cp "$SRC" site/assets/desktop.png
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/assets/desktop.png
+          git commit -m "site: screenshot desktop asli dari ISO v1.0.1" || echo "tidak ada perubahan"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
