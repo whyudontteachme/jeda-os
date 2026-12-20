@@ -3,10 +3,10 @@ set -e
 
 # Identitas OS
 cat > /etc/os-release <<'EOF'
-PRETTY_NAME="Jeda OS 1.0"
+PRETTY_NAME="Jeda OS 1.1"
 NAME="Jeda OS"
-VERSION_ID="1.0"
-VERSION="1.0 (Jeda)"
+VERSION_ID="1.1"
+VERSION="1.1 (Jeda)"
 ID=jeda
 ID_LIKE=debian
 HOME_URL="https://example.org/jeda-os"
@@ -16,7 +16,8 @@ echo "jeda" > /etc/hostname
 
 # Locale & zona waktu default Indonesia
 echo "id_ID.UTF-8 UTF-8" >> /etc/locale.gen
-locale-gen id_ID.UTF-8 || true
+echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
+locale-gen id_ID.UTF-8 en_US.UTF-8 || true
 ln -sf /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
 
 # User live "jeda" dengan password "jeda" (autologin gagal di tes boot pertama)
@@ -59,3 +60,5 @@ CONF
 cp -rf /etc/skel/.config/. /home/jeda/.config/ 2>/dev/null || true
 chown -R jeda:jeda /home/jeda/.config || true
 rm -f /home/jeda/.config/plank/dock1/launchers/libreoffice-writer.dockitem /etc/skel/.config/plank/dock1/launchers/libreoffice-writer.dockitem
+
+systemctl enable zramswap earlyoom 2>/dev/null || true
