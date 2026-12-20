@@ -3,13 +3,13 @@ set -e
 
 # Identitas OS
 cat > /etc/os-release <<'EOF'
-PRETTY_NAME="Jeda OS 1.1"
+PRETTY_NAME="Jeda OS 1.1.1"
 NAME="Jeda OS"
-VERSION_ID="1.1"
-VERSION="1.1 (Jeda)"
+VERSION_ID="1.1.1"
+VERSION="1.1.1 (Jeda)"
 ID=jeda
 ID_LIKE=debian
-HOME_URL="https://example.org/jeda-os"
+HOME_URL="https://whyudontteachme.github.io/jeda-os/"
 EOF
 
 echo "jeda" > /etc/hostname
@@ -53,12 +53,13 @@ mkdir -p /etc/lightdm
 cat > /etc/lightdm/lightdm-gtk-greeter.conf <<'CONF'
 [greeter]
 background=/usr/share/backgrounds/jeda/wallpaper-gelap.png
-theme-name=Adwaita-dark
+theme-name=Arc-Dark
+icon-theme-name=elementary-xfce-dark
 CONF
 
 # Tema desktop ala Deepin ringan (Arc-Dark + Papirus + Plank dock)
 cp -rf /etc/skel/.config/. /home/jeda/.config/ 2>/dev/null || true
 chown -R jeda:jeda /home/jeda/.config || true
-rm -f /home/jeda/.config/plank/dock1/launchers/libreoffice-writer.dockitem /etc/skel/.config/plank/dock1/launchers/libreoffice-writer.dockitem
+rm -f /home/jeda/.config/plank/dock1/launchers/libreoffice-writer.dockitem /etc/skel/.config/plank/dock1/launchers/libreoffice-writer.dockitem /home/jeda/.config/plank/dock1/launchers/org.gnome.Calculator.dockitem /etc/skel/.config/plank/dock1/launchers/org.gnome.Calculator.dockitem
 
 systemctl enable zramswap earlyoom 2>/dev/null || true
