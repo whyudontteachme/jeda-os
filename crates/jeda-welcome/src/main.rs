@@ -16,9 +16,9 @@ use std::process::Command;
 const APP_ID: &str = "os.jeda.Welcome";
 
 const CSS: &str = "
-    .jeda-title { font-size: 28px; font-weight: bold; color: #3a4550; }
+    .jeda-title { font-size: 28px; font-weight: bold; color: #f3e8d9; }
     .jeda-tagline { font-size: 14px; color: #5a9c73; }
-    .jeda-info { font-size: 13px; color: #3a4550; }
+    .jeda-info { font-size: 13px; color: #cfe3d8; }
     button.jeda-primary {
         background: #3fa9a3; color: white; border-radius: 10px; padding: 8px 16px;
     }
