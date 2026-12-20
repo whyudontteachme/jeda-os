@@ -11,3 +11,7 @@ jobs:
       - name: cargo check jeda-welcome
         working-directory: crates/jeda-welcome
         run: cargo check
+
+      - name: cargo check jeda-setup
+        working-directory: crates/jeda-setup
+        run: cargo check

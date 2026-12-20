@@ -34,4 +34,4 @@ jobs:
           gh release create ${{ inputs.tag }} jeda-os-${{ inputs.tag }}-amd64.iso \
             --repo ${{ github.repository }} \
             --title "Jeda OS ${{ inputs.tag }} - laptop lama, napas baru" \
-            --notes "Rilis pertama Jeda OS: Debian trixie + XFCE tema Deepin ringan (Arc-Dark, Papirus, dock Plank), komponen Rust jeda-welcome, boot BIOS + UEFI, target laptop lama RAM 2 GB. User live: jeda / jeda. LibreOffice tidak dibundel, install sendiri via apt."
+            --notes "Jeda OS: Debian trixie + XFCE tema Deepin ringan, komponen Rust jeda-welcome dan jeda-setup, zram + earlyoom, boot BIOS + UEFI, target laptop lama RAM 2 GB. User live: jeda / jeda. LibreOffice tidak dibundel, install sendiri via apt."

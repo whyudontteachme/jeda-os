@@ -35,6 +35,9 @@ jobs:
 
       - name: Build ISO Jeda OS
         run: |
+          mkdir -p config/includes.chroot/usr/share/backgrounds/jeda
+          cp branding/wallpaper-gelap.png branding/wallpaper-terang.png config/includes.chroot/usr/share/backgrounds/jeda/
+          chmod +x config/includes.chroot/usr/bin/jeda-tema
           chmod +x scripts/build-iso.sh auto/config auto/build auto/clean \
             config/hooks/live/*
           ./scripts/build-iso.sh
