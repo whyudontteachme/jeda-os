@@ -43,3 +43,7 @@ Hasil ISO ada di `live-image-amd64.hybrid.iso`. Tes dulu di VM
 ## Lisensi
 Kode dan aset milik proyek Jeda OS: MIT (lihat LICENSE).
 Paket Debian di dalam ISO tetap memakai lisensi masing-masing.
+
+## Update dari desktop
+
+Komponen Jeda diperbarui lewat repo apt resmi, tanpa unduh ISO baru. Panduan: [docs/update.md](docs/update.md)
