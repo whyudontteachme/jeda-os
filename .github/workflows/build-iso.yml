@@ -25,6 +25,8 @@ jobs:
           cargo build --release --manifest-path crates/jeda-welcome/Cargo.toml
           mkdir -p config/includes.chroot/usr/bin
           cp crates/jeda-welcome/target/release/jeda-welcome config/includes.chroot/usr/bin/
+          cargo build --release --manifest-path crates/jeda-setup/Cargo.toml
+          cp crates/jeda-setup/target/release/jeda-setup config/includes.chroot/usr/bin/
           ls -lh config/includes.chroot/usr/bin/jeda-welcome
 
       - name: Siapkan font GRUB BIOS

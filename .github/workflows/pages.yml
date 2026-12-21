@@ -2,7 +2,7 @@ name: GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "crates/**", "scripts/build-debs.sh", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +22,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Build paket .deb dan repo apt
+        run: |
+          sudo apt-get update && sudo apt-get install -y libgtk-4-dev pkg-config build-essential dpkg-dev
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          . "$HOME/.cargo/env"
+          cargo build --release --manifest-path crates/jeda-welcome/Cargo.toml
+          cargo build --release --manifest-path crates/jeda-setup/Cargo.toml
+          ./scripts/build-debs.sh 1.3.0 site/repo
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
