@@ -37,8 +37,8 @@ jobs:
 
       - name: Branding menu GRUB (template live-build)
         run: |
-          grep -rl 'Debian GNU/Linux' /usr/share/live/build/bootloaders/ || true
-          find /usr/share/live/build/bootloaders -type f -exec sed -i 's/Debian GNU\/Linux/Jeda OS/g; s/Debian/Jeda OS/g' {} +
+          grep -rl 'Live system' /usr/share/live/build/bootloaders/ || true
+          find /usr/share/live/build/bootloaders -type f -exec sed -i 's/Live system/Jeda OS/g; s/Debian GNU\/Linux/Jeda OS/g; s/Debian/Jeda OS/g' {} +
           grep -rn 'Jeda OS' /usr/share/live/build/bootloaders/ | head -20 || true
 
       - name: Build ISO Jeda OS
