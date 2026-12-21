@@ -3,10 +3,10 @@ set -e
 
 # Identitas OS
 cat > /etc/os-release <<'EOF'
-PRETTY_NAME="Jeda OS 1.2.4"
+PRETTY_NAME="Jeda OS 1.3"
 NAME="Jeda OS"
-VERSION_ID="1.2.4"
-VERSION="1.2.4 (Jeda)"
+VERSION_ID="1.3"
+VERSION="1.3 (Jeda)"
 ID=jeda
 ID_LIKE=debian
 HOME_URL="https://whyudontteachme.github.io/jeda-os/"
@@ -14,10 +14,11 @@ EOF
 
 echo "jeda" > /etc/hostname
 
-# Locale & zona waktu default Indonesia
+# Locales: English default, Indonesian available
 echo "id_ID.UTF-8 UTF-8" >> /etc/locale.gen
 echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
-locale-gen id_ID.UTF-8 en_US.UTF-8 || true
+locale-gen en_US.UTF-8 id_ID.UTF-8 || true
+printf 'LANG=en_US.UTF-8\nLANGUAGE=en_US:en\n' > /etc/default/locale
 ln -sf /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
 
 # User live "jeda" dengan password "jeda" (autologin gagal di tes boot pertama)

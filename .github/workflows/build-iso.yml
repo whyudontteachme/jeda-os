@@ -13,7 +13,7 @@ jobs:
       - name: Install live-build
         run: |
           apt-get update
-          apt-get install -y live-build ca-certificates git curl grub-common fonts-dejavu-core libgtk-4-dev pkg-config build-essential
+          apt-get install -y live-build ca-certificates git curl grub-common fonts-dejavu-core libgtk-4-dev pkg-config build-essential xorriso
 
       - uses: actions/checkout@v4
 
@@ -35,17 +35,30 @@ jobs:
           grub-mkfont -o config/includes.binary/boot/grub/fonts/unicode.pf2 /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
           ls -lh config/includes.binary/boot/grub/fonts/
 
+      - name: Branding menu GRUB (template live-build)
+        run: |
+          grep -rl 'Debian GNU/Linux' /usr/share/live/build/bootloaders/ || true
+          find /usr/share/live/build/bootloaders -type f -exec sed -i 's/Debian GNU\/Linux/Jeda OS/g; s/Debian/Jeda OS/g' {} +
+          grep -rn 'Jeda OS' /usr/share/live/build/bootloaders/ | head -20 || true
+
       - name: Build ISO Jeda OS
         run: |
           mkdir -p config/includes.chroot/usr/share/backgrounds/jeda
           cp branding/wallpaper-gelap.png branding/wallpaper-terang.png config/includes.chroot/usr/share/backgrounds/jeda/
-          chmod +x config/includes.chroot/usr/bin/jeda-tema
+          chmod +x config/includes.chroot/usr/bin/jeda-*
           chmod +x scripts/build-iso.sh auto/config auto/build auto/clean \
             config/hooks/live/*
           ./scripts/build-iso.sh
 
-      - name: Cek hasil ISO
-        run: ls -lh live-image-amd64.hybrid.iso
+      - name: Cek hasil ISO dan menu GRUB
+        run: |
+          ls -lh live-image-amd64.hybrid.iso
+          mkdir -p /tmp/isocheck
+          xorriso -osirrox on -indev live-image-amd64.hybrid.iso -extract /boot/grub/grub.cfg /tmp/isocheck/grub.cfg || true
+          echo '--- grub.cfg menuentries ---'
+          grep -i 'menuentry' /tmp/isocheck/grub.cfg || echo 'grub.cfg tidak terbaca'
+          if grep -qi 'Debian GNU/Linux' /tmp/isocheck/grub.cfg; then echo 'GRUB masih Debian!'; exit 1; fi
+          grep -qi 'Jeda OS' /tmp/isocheck/grub.cfg && echo 'GRUB branding OK: Jeda OS' 
 
       - name: Upload ISO sebagai artifact
         uses: actions/upload-artifact@v4

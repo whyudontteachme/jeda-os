@@ -1,0 +1,25 @@
+#!/bin/sh
+# jeda-theme dark|light (gelap|terang also accepted) — apply Jeda OS theme.
+case "${LANG:-}" in id*) ID=1 ;; *) ID=0 ;; esac
+case "$1" in
+  light|terang)
+    GTK=Arc; ICON=elementary-xfce; WALL=/usr/share/backgrounds/jeda/wallpaper-terang.png
+    R=0.96; G=0.93; B=0.87; A=0.92; NAME=light ;;
+  dark|gelap)
+    GTK=Arc-Dark; ICON=elementary-xfce-dark; WALL=/usr/share/backgrounds/jeda/wallpaper-gelap.png
+    R=0.16; G=0.20; B=0.25; A=0.92; NAME=dark ;;
+  *)
+    if [ "$ID" = 1 ]; then echo "Pakai: jeda-theme dark|light"; else echo "Usage: jeda-theme dark|light"; fi
+    exit 1 ;;
+esac
+xfconf-query -c xsettings -p /Net/ThemeName -s "$GTK" 2>/dev/null
+xfconf-query -c xsettings -p /Net/IconThemeName -s "$ICON" 2>/dev/null
+xfconf-query -c xfwm4 -p /general/theme -s "$GTK" 2>/dev/null
+for p in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep last-image); do
+  xfconf-query -c xfce4-desktop -p "$p" -s "$WALL" 2>/dev/null
+done
+xfconf-query -c xfce4-panel -p /panels/panel-1/background-rgba -t double -s "$R" -t double -s "$G" -t double -s "$B" -t double -s "$A" 2>/dev/null
+xfdesktop --reload 2>/dev/null
+mkdir -p ~/.config/jeda && echo "$NAME" > ~/.config/jeda/theme
+echo "$NAME" > ~/.config/jeda/tema
+if [ "$ID" = 1 ]; then echo "Tema $NAME diterapkan."; else echo "$NAME theme applied."; fi

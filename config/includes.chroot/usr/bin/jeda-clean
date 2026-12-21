@@ -1,0 +1,23 @@
+#!/bin/sh
+# jeda-clean — clean caches / bersihkan cache, report freed space.
+case "${LANG:-}" in id*) ID=1 ;; *) ID=0 ;; esac
+say() { if [ "$ID" = 1 ]; then echo "$2"; else echo "$1"; fi; }
+free_kb() { df -Pk / | awk 'NR==2{print $4}'; }
+BEFORE=$(free_kb)
+say "Cleaning thumbnail cache..." "Membersihkan cache thumbnail..."
+rm -rf ~/.cache/thumbnails/* 2>/dev/null
+say "Cleaning user cache (old files)..." "Membersihkan cache pengguna (file lama)..."
+find ~/.cache -type f -mtime +30 -delete 2>/dev/null
+say "Cleaning apt cache (needs sudo)..." "Membersihkan cache apt (butuh sudo)..."
+if sudo apt-get clean; then
+  sudo apt-get autoremove -y >/dev/null 2>&1 || true
+else
+  say "apt cache NOT cleaned (sudo failed or cancelled)." "Cache apt TIDAK dibersihkan (sudo gagal/dibatalkan)."
+fi
+say "Vacuuming journal to 3 days..." "Memangkas journal jadi 3 hari..."
+sudo journalctl --vacuum-time=3d >/dev/null 2>&1 || say "Journal vacuum skipped (sudo failed)." "Journal dilewati (sudo gagal)."
+AFTER=$(free_kb)
+FREED=$((AFTER - BEFORE))
+[ "$FREED" -lt 0 ] && FREED=0
+MB=$((FREED / 1024))
+say "Done. Freed about ${MB} MB." "Selesai. Ruang dibebaskan sekitar ${MB} MB."

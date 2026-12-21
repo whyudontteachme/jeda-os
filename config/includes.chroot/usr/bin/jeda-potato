@@ -1,0 +1,30 @@
+#!/bin/sh
+# jeda-potato on|off — Potato Mode / Mode Kentang for low-end laptops.
+case "${LANG:-}" in id*) ID=1 ;; *) ID=0 ;; esac
+say() { if [ "$ID" = 1 ]; then echo "$2"; else echo "$1"; fi; }
+mkdir -p ~/.config/jeda
+set_xf() { xfconf-query -c xfwm4 -p "$1" -s "$2" 2>/dev/null || xfconf-query -c xfwm4 -p "$1" -t "$3" -s "$2" --create 2>/dev/null; }
+case "$1" in
+  on)
+    set_xf /general/use_compositing false bool
+    set_xf /general/show_dock_shadow false bool
+    set_xf /general/show_frame_shadow false bool
+    set_xf /general/show_popup_shadow false bool
+    xfconf-query -c xfce4-panel -p /panels/panel-1/background-alpha -t int -s 100 --create 2>/dev/null
+    echo on > ~/.config/jeda/potato
+    say "Potato Mode ON: compositing, shadows and transparency disabled." "Mode Kentang AKTIF: compositing, bayangan, dan transparansi dimatikan."
+    ;;
+  off)
+    set_xf /general/use_compositing true bool
+    set_xf /general/show_dock_shadow true bool
+    set_xf /general/show_frame_shadow true bool
+    set_xf /general/show_popup_shadow true bool
+    xfconf-query -c xfce4-panel -p /panels/panel-1/background-alpha -t int -s 92 --create 2>/dev/null
+    echo off > ~/.config/jeda/potato
+    say "Potato Mode OFF: visual effects restored." "Mode Kentang MATI: efek visual dikembalikan."
+    ;;
+  status)
+    cat ~/.config/jeda/potato 2>/dev/null || echo off ;;
+  *)
+    say "Usage: jeda-potato on|off|status" "Pakai: jeda-potato on|off|status"; exit 1 ;;
+esac

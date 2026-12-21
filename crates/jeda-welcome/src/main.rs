@@ -15,6 +15,13 @@ use std::process::Command;
 
 const APP_ID: &str = "os.jeda.Welcome";
 
+fn id_lang() -> bool {
+    std::env::var("LANG").map(|l| l.starts_with("id")).unwrap_or(false)
+}
+fn t(en: &'static str, id: &'static str) -> &'static str {
+    if id_lang() { id } else { en }
+}
+
 const CSS: &str = "
     .jeda-title { font-size: 28px; font-weight: bold; color: #f3e8d9; }
     .jeda-tagline { font-size: 14px; color: #5a9c73; }
@@ -35,7 +42,7 @@ fn build_ui(app: &Application) {
     load_css();
 
     let title = Label::builder()
-        .label("Selamat datang di Jeda OS")
+        .label(t("Welcome to Jeda OS", "Selamat datang di Jeda OS"))
         .css_classes(["jeda-title"])
         .build();
 
@@ -51,33 +58,48 @@ fn build_ui(app: &Application) {
         .build();
 
     let update_btn = Button::builder()
-        .label("Cek & pasang update")
+        .label(t("Check & install updates", "Cek & pasang update"))
         .css_classes(["jeda-primary"])
         .build();
     update_btn.connect_clicked(|_| {
         spawn(
             "xfce4-terminal",
-            &["--hold", "--command=bash -c 'sudo apt update && sudo apt upgrade; echo; echo Selesai. Tutup jendela ini bila sudah.'"],
+            &["--hold", "--command=bash -c 'sudo apt update && sudo apt upgrade; echo; echo Done. Close this window when finished. / Selesai. Tutup jendela ini bila sudah.'"],
         );
     });
 
-    let settings_btn = Button::with_label("Buka pengaturan XFCE");
+    let settings_btn = Button::with_label(t("Open XFCE settings", "Buka pengaturan XFCE"));
     settings_btn.connect_clicked(|_| spawn("xfce4-settings-manager", &[]));
 
-    let tips_btn = Button::with_label("Tips hemat RAM");
+    let tips_btn = Button::with_label(t("RAM saving tips", "Tips hemat RAM"));
     tips_btn.connect_clicked(show_tips);
 
-    let tema_btn = Button::with_label("Tema terang/gelap");
+    let tema_btn = Button::with_label(t("Light/dark theme", "Tema terang/gelap"));
     tema_btn.connect_clicked(|_| {
-        let terang = std::fs::read_to_string(
-            PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(".config/jeda/tema"),
-        ).map(|t| t.trim() == "terang").unwrap_or(false);
-        spawn("jeda-tema", &[if terang { "gelap" } else { "terang" }]);
+        let home = PathBuf::from(std::env::var("HOME").unwrap_or_default());
+        let light = ["theme", "tema"].iter().any(|f| {
+            std::fs::read_to_string(home.join(".config/jeda").join(f))
+                .map(|v| matches!(v.trim(), "light" | "terang")).unwrap_or(false)
+        });
+        spawn("jeda-theme", &[if light { "dark" } else { "light" }]);
     });
 
-    let autostart = CheckButton::with_label("Tampilkan saat login");
+    let autostart = CheckButton::with_label(t("Show at login", "Tampilkan saat login"));
     autostart.set_active(autostart_enabled());
     autostart.connect_toggled(|check| set_autostart(check.is_active()));
+
+    let potato_btn = Button::with_label(t("Potato Mode on/off", "Mode Kentang on/off"));
+    potato_btn.connect_clicked(|_| {
+        let on = std::fs::read_to_string(
+            PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(".config/jeda/potato"),
+        ).map(|v| v.trim() == "on").unwrap_or(false);
+        spawn("jeda-potato", &[if on { "off" } else { "on" }]);
+    });
+
+    let clean_btn = Button::with_label(t("Clean caches", "Bersihkan cache"));
+    clean_btn.connect_clicked(|_| {
+        spawn("xfce4-terminal", &["--hold", "--command=jeda-clean"]);
+    });
 
     let buttons = GtkBox::new(Orientation::Horizontal, 8);
     buttons.set_halign(gtk4::Align::Center);
@@ -85,6 +107,11 @@ fn build_ui(app: &Application) {
     buttons.append(&settings_btn);
     buttons.append(&tips_btn);
     buttons.append(&tema_btn);
+
+    let buttons2 = GtkBox::new(Orientation::Horizontal, 8);
+    buttons2.set_halign(gtk4::Align::Center);
+    buttons2.append(&potato_btn);
+    buttons2.append(&clean_btn);
 
     let content = GtkBox::new(Orientation::Vertical, 12);
     content.set_margin_top(28);
@@ -95,13 +122,14 @@ fn build_ui(app: &Application) {
     content.append(&tagline);
     content.append(&info);
     content.append(&buttons);
+    content.append(&buttons2);
     content.append(&autostart);
 
     let window = ApplicationWindow::builder()
         .application(app)
         .title("Jeda OS")
         .default_width(560)
-        .default_height(360)
+        .default_height(400)
         .resizable(false)
         .child(&content)
         .build();
@@ -122,7 +150,7 @@ fn load_css() {
 
 fn spawn(program: &str, args: &[&str]) {
     if let Err(err) = Command::new(program).args(args).spawn() {
-        eprintln!("gagal menjalankan {program}: {err}");
+        eprintln!("failed to run {program}: {err}");
     }
 }
 
@@ -138,13 +166,17 @@ fn show_tips(button: &Button) {
         .modal(true)
         .message_type(gtk4::MessageType::Info)
         .buttons(gtk4::ButtonsType::Ok)
-        .text("Tips hemat RAM buat laptop kentang")
-        .secondary_text(
+        .text(t("RAM saving tips for potato laptops", "Tips hemat RAM buat laptop kentang"))
+        .secondary_text(t(
+            "• Close unused browser tabs, they eat the most RAM.\n\
+             • Turn on Potato Mode to disable compositing and shadows.\n\
+             • Use the lightweight Jeda OS apps (Mousepad, Thunar, Ristretto).\n\
+             • Under 4 GB RAM, consider a 2 GB swapfile.",
             "• Tutup tab browser yang nggak dipakai, itu pemakan RAM terbesar.\n\
-             • Matikan aplikasi autostart yang nggak perlu di Pengaturan XFCE.\n\
+             • Nyalakan Mode Kentang buat matikan compositing dan bayangan.\n\
              • Pakai aplikasi ringan bawaan Jeda OS (Mousepad, Thunar, Ristretto).\n\
              • Kalau RAM di bawah 4 GB, pertimbangkan tambah swapfile 2 GB.",
-        )
+        ))
         .build();
     dialog.connect_response(|dialog, _| dialog.close());
     dialog.present();
@@ -158,7 +190,7 @@ fn system_info() -> String {
         .to_string();
     let ram_gb = mem_total_kb() as f64 / 1_048_576.0;
     let uptime_min = uptime_seconds() / 60;
-    format!("Mesin: {hostname}  •  RAM: {ram_gb:.1} GB  •  Nyala: {uptime_min} menit")
+    if id_lang() { format!("Mesin: {hostname}  •  RAM: {ram_gb:.1} GB  •  Nyala: {uptime_min} menit") } else { format!("Machine: {hostname}  •  RAM: {ram_gb:.1} GB  •  Up: {uptime_min} min") }
 }
 
 fn mem_total_kb() -> u64 {
@@ -211,7 +243,7 @@ fn set_autostart(enabled: bool) {
         let entry = "[Desktop Entry]\n\
                      Type=Application\n\
                      Name=Jeda Welcome\n\
-                     Comment=Sambutan Jeda OS\n\
+                     Comment=Jeda OS welcome screen\n\
                      Exec=jeda-welcome\n\
                      X-GNOME-Autostart-enabled=true\n";
         let _ = fs::write(&path, entry);
